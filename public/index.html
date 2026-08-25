@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FmtHive（格式蜂巢）— 基于 FlyingMouse Format 引擎的网页文件格式转换工具">
+  <title>FmtHive · 格式蜂巢</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🐝</span>
+      <div><strong>FmtHive</strong><small data-i18n="brandSubtitle">格式蜂巢 · 在线格式转换</small></div>
+    </div>
+    <div class="topActions">
+      <button id="langToggle" class="langToggle" type="button" aria-label="Switch language">EN</button>
+      <div id="engineBadge" class="badge pending" data-i18n="engineChecking">正在检测转换引擎…</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">FILE CONVERSION, SIMPLIFIED</p>
+      <h1><span data-i18n="heroLine1">上传文件，选择格式，</span><br><span class="accentText" data-i18n="heroLine2">转换完成即可下载。</span></h1>
+      <p class="sub" data-i18n="heroSub">文件在你的服务器上完成处理。可转换目标由 FlyingMouse Format 引擎动态判断，FmtHive 负责提供简洁的 Web 使用体验。</p>
+    </section>
+
+    <section class="converter card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" data-i18n-aria="chooseFileAria" aria-label="选择文件">
+        <input id="fileInput" type="file" multiple hidden>
+        <div class="dropIcon">⇧</div>
+        <h2 data-i18n="dropTitle">拖文件到这里</h2>
+        <p data-i18n="dropSub">或点击选择文件 · 支持批量加入队列</p>
+        <button id="chooseBtn" type="button" class="primary" data-i18n="chooseFile">选择文件</button>
+      </div>
+
+      <div class="queueHead">
+        <div><h2 data-i18n="queueTitle">转换队列</h2><p id="queueMeta" data-i18n="queueEmptyMeta">尚未添加文件</p></div>
+        <div class="queueActions">
+          <button id="clearBtn" class="ghost" type="button" data-i18n="clearQueue">清空队列</button>
+          <button id="convertAllBtn" class="primary" type="button" data-i18n="convertAll">开始全部转换</button>
+        </div>
+      </div>
+      <div id="queue" class="queue"><div class="empty" data-i18n="queueEmpty">把文件拖进上方区域开始。</div></div>
+    </section>
+
+    <section class="infoGrid">
+      <article class="card mini"><b data-i18n="featureEngineTitle">原生转换能力</b><p data-i18n="featureEngineText">图片、文档、表格、演示文稿、PDF、普通音视频和 OCR 等均由 FlyingMouse Format 引擎处理。</p></article>
+      <article class="card mini"><b data-i18n="featureStorageTitle">统一存储</b><p data-i18n-html="featureStorageText">上传、结果、缓存、临时文件和日志全部位于站点 <code>storage/</code>。</p></article>
+      <article class="card mini"><b data-i18n="featurePrivacyTitle">部署在你的服务器</b><p data-i18n="featurePrivacyText">FmtHive 仅提供网页访问层，文件转换在你部署的服务器上执行。</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <p><span data-i18n="poweredBy">转换引擎鸣谢：</span><a href="https://github.com/LaoFeng-mouse/flyingmouse-format" rel="noreferrer" target="_blank">FlyingMouse Format / 飞鼠格式</a> · <span data-i18n="originalAuthor">原作者：牢蜂（LaoFeng）</span></p>
+    <p data-i18n="licenseNotice">FmtHive 保留并遵循 FlyingMouse Format 的原作者署名与许可要求。仅供个人免费、非商业使用，禁止商业售卖、转卖、收费服务或套壳换皮。</p>
+  </footer>
+
+  <template id="itemTemplate">
+    <article class="fileItem">
+      <div class="fileTop">
+        <div class="fileIcon">FILE</div>
+        <div class="fileInfo"><strong class="fileName"></strong><span class="fileSize"></span></div>
+        <button type="button" class="removeBtn" data-i18n-title="remove" title="移除">×</button>
+      </div>
+      <div class="controls">
+        <label><span data-i18n="convertTo">转换为</span> <select class="target"><option data-i18n="loading">读取中…</option></select></label>
+        <label class="codecWrap hidden"><span data-i18n="videoCodec">视频编码</span> <select class="codec"><option value="h264">H.264</option><option value="h265">H.265</option><option value="av1">AV1</option></select></label>
+        <label class="pdfWrap hidden"><span data-i18n="pdfAction">PDF 操作</span> <select class="pdfAction"><option value="split" data-i18n="pdfSplit">拆分</option><option value="encrypt" data-i18n="pdfEncrypt">加密</option><option value="decrypt" data-i18n="pdfDecrypt">解密</option></select></label>
+        <button type="button" class="convertOne primary small" data-i18n="convert">转换</button>
+      </div>
+      <div class="statusRow"><span class="status" data-i18n="waiting">等待转换</span><span class="pct"></span></div>
+      <div class="progress"><i></i></div>
+      <div class="result hidden"></div>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

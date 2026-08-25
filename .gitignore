@@ -1,0 +1,16 @@
+# Runtime data: uploads, converted files, temp files, caches and logs
+storage/*
+!storage/.keep
+
+# FlyingMouse upstream engine is cloned during installation
+engine/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.log
+
+# BaoTa generated file (usually owned/protected by BaoTa)
+.user.ini

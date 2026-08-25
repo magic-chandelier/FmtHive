@@ -1,0 +1,14 @@
+{
+  "name": "fmthive-bt",
+  "version": "1.1.0",
+  "private": true,
+  "description": "FmtHive (格式蜂巢) — BaoTa-native web file format converter powered by FlyingMouse Format",
+  "main": "server.js",
+  "scripts": {
+    "start": "/usr/bin/node server.js",
+    "check": "/usr/bin/node --check server.js && /usr/bin/node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
